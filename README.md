@@ -42,6 +42,7 @@ Run `npm run lint`, `npm run format:check`, `npm test` and `npm run build`; all 
 | `npm run dev`           | Start the dev server                    |
 | `npm run build`         | Type-check and build for prod           |
 | `npm run preview`       | Preview the production build            |
+| `npm run server`        | Start the Node BFF server               |
 | `npm run lint`          | Lint with ESLint                        |
 | `npm run format`        | Format with Prettier                    |
 | `npm run format:check`  | Check formatting                        |
@@ -52,7 +53,7 @@ Run `npm run lint`, `npm run format:check`, `npm test` and `npm run build`; all 
 
 `npm run build` writes the site to `dist/`, and `npm run preview` serves that folder locally.
 
-Routing happens in the browser (`BrowserRouter`), so `/about` and `/contact` are not files in `dist/`. Whatever hosts the build must answer unknown paths with `index.html`; otherwise a refresh or direct link to those pages returns 404.
+Routing happens in the browser (`BrowserRouter`), so `/about`, `/cuga`, `/hive`, and `/contact` are not files in `dist/`. Whatever hosts the build must answer unknown paths with `index.html`; otherwise a refresh or direct link to those pages returns 404.
 
 ## Agentic Field Lab
 
