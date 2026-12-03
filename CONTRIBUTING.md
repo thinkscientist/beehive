@@ -24,6 +24,7 @@ Thank you for your interest in contributing to Beehive! This guide outlines how 
    ```
 
 3. Start the local development server:
+
    ```sh
    npm run dev
    ```
@@ -42,14 +43,14 @@ Thank you for your interest in contributing to Beehive! This guide outlines how 
 
 The main directories you will work in:
 
-| Path                | Purpose                                                                 |
-| ------------------- | ----------------------------------------------------------------------- |
-| `src/pages/`        | One component per route (Home, About, Contact, NotFound, CUGA, Hive)    |
-| `src/components/`   | Shared layout components (`Layout`, `ErrorBoundary`)                    |
-| `src/lib/`          | Client helpers for the `/api` server (`http.ts`, `useServiceStatus.ts`) |
-| `src/data/`         | Shared static data (agent roster used by Home and About)                |
-| `server/`           | Small Node server; the only place service credentials may live          |
-| `docs/`             | Architecture notes                                                      |
+| Path              | Purpose                                                                 |
+| ----------------- | ----------------------------------------------------------------------- |
+| `src/pages/`      | One component per route (Home, About, Contact, NotFound, CUGA, Hive)    |
+| `src/components/` | Shared layout components (`Layout`, `ErrorBoundary`)                    |
+| `src/lib/`        | Client helpers for the `/api` server (`http.ts`, `useServiceStatus.ts`) |
+| `src/data/`       | Shared static data (agent roster used by Home and About)                |
+| `server/`         | Small Node server; the only place service credentials may live          |
+| `docs/`           | Architecture notes                                                      |
 
 For the full project structure see [`README.md`](README.md).
 
