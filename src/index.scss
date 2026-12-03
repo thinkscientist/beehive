@@ -1,7 +1,27 @@
 @use '@carbon/react/scss/config' with (
   $font-path: '@ibm/plex'
 );
-@use '@carbon/react';
+@use '@carbon/react/scss/reset';
+@use '@carbon/react/scss/fonts';
+@use '@carbon/react/scss/grid';
+@use '@carbon/react/scss/layer';
+@use '@carbon/react/scss/layout';
+@use '@carbon/react/scss/zone';
+@use '@carbon/react/scss/components/accordion';
+@use '@carbon/react/scss/components/button';
+@use '@carbon/react/scss/components/content-switcher';
+@use '@carbon/react/scss/components/form';
+@use '@carbon/react/scss/components/inline-loading';
+@use '@carbon/react/scss/components/notification';
+@use '@carbon/react/scss/components/progress-indicator';
+@use '@carbon/react/scss/components/select';
+@use '@carbon/react/scss/components/stack';
+@use '@carbon/react/scss/components/structured-list';
+@use '@carbon/react/scss/components/tag';
+@use '@carbon/react/scss/components/text-area';
+@use '@carbon/react/scss/components/text-input';
+@use '@carbon/react/scss/components/tile';
+@use '@carbon/react/scss/components/ui-shell';
 
 /* ---- Page layout helpers ---- */
 
