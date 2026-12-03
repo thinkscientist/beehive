@@ -8,7 +8,7 @@ export type StatusState =
   | { phase: 'unavailable' }
   | { phase: 'ready'; status: ServiceStatus }
 
-const ERROR_MESSAGES: Record<string, string> = {
+export const ERROR_MESSAGES: Record<string, string> = {
   cuga_not_configured: 'CUGA is not configured on this site.',
   cuga_unreachable: 'CUGA could not be reached. Check that it is running.',
   cuga_error: 'CUGA returned an error. Try again in a moment.',
