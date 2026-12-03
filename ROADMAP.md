@@ -29,6 +29,7 @@ direction below; the repository does not yet state what the site is for.
 - Accessibility pass (keyboard navigation, landmarks, contrast) using Carbon defaults; automated checks proposed in #45.
 - Deployment target and preview per PR (#77). The static build needs an `index.html` fallback and a reverse proxy for `/api` to `server/`, so a static-only host such as GitHub Pages serves the site but not the Field Lab's live data.
 - Carbon theme selection and light/dark support; proposed in #82.
+- End-to-end and cross-browser tests (Playwright) for routing, deep links and the Field Lab; proposed in #98.
 
 ## Out of scope for now
 
