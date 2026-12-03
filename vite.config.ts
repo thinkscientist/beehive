@@ -22,8 +22,14 @@ export default defineConfig({
     css: false,
     coverage: {
       provider: 'v8',
-      include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/main.tsx', 'src/test/**', 'src/**/*.test.{ts,tsx}'],
+      include: ['src/**/*.{ts,tsx}', 'server/**/*.mjs'],
+      exclude: [
+        'src/main.tsx',
+        'src/test/**',
+        'src/**/*.test.{ts,tsx}',
+        'server/index.mjs',
+        'server/**/*.test.mjs',
+      ],
       reporter: ['text', 'lcov'],
       thresholds: {
         statements: 80,
