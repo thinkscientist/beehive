@@ -19,7 +19,6 @@ direction below; the repository does not yet state what the site is for.
 | ----------------------------------------------- | -------- | ------------------------------------- |
 | CI workflow gating lint, format, test and build | #11, #16 | Human or merge-tier agent (workflows) |
 | LICENSE and a stable default branch             | #25      | Maintainer decision                   |
-| Close stale scaffold issue #4                   | #4       | Maintainer                            |
 | Production routing of `/api` to the BFF         | #77      | Maintainer decision (see Later)       |
 
 #11 and #16 describe the same missing workflow; keep one and close the other.
