@@ -29,7 +29,7 @@ npm run dev
 | `server/`           | Small Node server that keeps live-service credentials out of the bundle |
 | `docs/`             | Architecture notes                                                      |
 
-Tests sit next to the code as `*.test.tsx`.
+Tests sit next to the code: `*.test.tsx` for components, `*.test.ts` for plain modules and `*.test.mjs` for `server/`.
 
 ## Before you open a PR
 
