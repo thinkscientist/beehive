@@ -131,7 +131,7 @@ Styles are managed through Sass in `src/index.scss`:
 
 The project enforces automated quality checks:
 
-- **Unit and Integration Tests**: Built with Vitest and `@testing-library/react` in a jsdom environment. Tests run next to components in `*.test.tsx` files.
+- **Unit and Integration Tests**: Built with Vitest and `@testing-library/react` in a jsdom environment. Tests run next to the code they cover: `*.test.tsx` for components, `*.test.ts` for plain modules and `*.test.mjs` for `server/`.
 - **Coverage Enforcement**: Configured in `vite.config.ts` using `@vitest/coverage-v8`, failing if statements, branches, functions, or lines drop below 80%.
 - **Server Tests**: `server/app.test.mjs` exercises the BFF handler with an injected `fetch`.
 - **Static Analysis**: TypeScript strict mode (`tsc -b`) and ESLint flat configuration (`eslint.config.js`).
