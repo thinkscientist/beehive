@@ -21,7 +21,7 @@ import {
   SAMPLE_STAGES,
   SAMPLE_TASK_TITLE,
   TRUST_LEVELS,
-} from './sampleData'
+} from '../../data/hiveSampleData'
 
 interface LiveRun {
   key: string

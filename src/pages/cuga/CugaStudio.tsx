@@ -20,7 +20,7 @@ import {
   type HighlightId,
   type PageState,
   type TimelineStep,
-} from './guidedEngine'
+} from '../../lib/cugaEngine'
 
 type Mode = 'guided' | 'live'
 type Origin = 'guided demo' | 'live CUGA'
