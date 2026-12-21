@@ -1,7 +1,16 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ServiceStatusProvider } from '../../lib/ServiceStatusProvider'
 import HiveFleet from './HiveFleet'
+
+function renderFleet() {
+  return render(
+    <ServiceStatusProvider>
+      <HiveFleet />
+    </ServiceStatusProvider>,
+  )
+}
 
 const json =
   (body: unknown, status = 200) =>
@@ -25,7 +34,7 @@ afterEach(() => vi.unstubAllGlobals())
 describe('HiveFleet guided preview', () => {
   it('labels everything as sample data when Hive is not connected', async () => {
     mockFetch({})
-    render(<HiveFleet />)
+    renderFleet()
     expect(await screen.findByText(/Hive is not connected/)).toBeInTheDocument()
     expect(screen.getAllByText('Sample data, not live').length).toBeGreaterThan(
       0,
@@ -35,7 +44,7 @@ describe('HiveFleet guided preview', () => {
 
   it('walks a sample task through the stages up to human merge', async () => {
     mockFetch({})
-    render(<HiveFleet />)
+    renderFleet()
     await screen.findByText(/Hive is not connected/)
     const previous = screen.getByRole('button', { name: 'Previous stage' })
     expect(previous).toBeDisabled()
@@ -49,7 +58,7 @@ describe('HiveFleet guided preview', () => {
 
   it('lists the documented trust levels and offers no chat input', async () => {
     mockFetch({})
-    render(<HiveFleet />)
+    renderFleet()
     await screen.findByText(/Hive is not connected/)
     expect(screen.getByText(/L5 Semi-Autonomous/)).toBeInTheDocument()
     expect(screen.queryByRole('textbox')).toBeNull()
@@ -78,7 +87,7 @@ describe('HiveFleet with a live Hive', () => {
         ],
       }),
     })
-    render(<HiveFleet />)
+    renderFleet()
     expect(await screen.findByText('Fix it')).toBeInTheDocument()
     expect(screen.getByText('Live: Hive')).toBeInTheDocument()
     expect(screen.getByText('unassigned')).toBeInTheDocument()
@@ -89,7 +98,7 @@ describe('HiveFleet with a live Hive', () => {
       '/api/status': json(status),
       '/api/hive/runs': json({ runs: [] }),
     })
-    const { unmount } = render(<HiveFleet />)
+    const { unmount } = renderFleet()
     expect(await screen.findByText(/no active runs/)).toBeInTheDocument()
     unmount()
 
@@ -97,7 +106,7 @@ describe('HiveFleet with a live Hive', () => {
       '/api/status': json(status),
       '/api/hive/runs': json({ error: 'hive_auth_failed' }, 502),
     })
-    render(<HiveFleet />)
+    renderFleet()
     expect(
       await screen.findByText(/rejected the configured credential/),
     ).toBeInTheDocument()

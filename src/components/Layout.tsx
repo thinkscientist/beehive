@@ -11,6 +11,7 @@ import {
 } from '@carbon/react'
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { ServiceStatusProvider } from '../lib/ServiceStatusProvider'
 import ErrorBoundary from './ErrorBoundary'
 
 const NAV_ITEMS = [
@@ -76,9 +77,11 @@ function Layout() {
         </SideNav>
       </Header>
       <Content id="main-content">
-        <ErrorBoundary key={pathname}>
-          <Outlet />
-        </ErrorBoundary>
+        <ServiceStatusProvider>
+          <ErrorBoundary key={pathname}>
+            <Outlet />
+          </ErrorBoundary>
+        </ServiceStatusProvider>
       </Content>
     </>
   )

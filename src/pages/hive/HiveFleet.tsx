@@ -14,7 +14,7 @@ import {
 } from '@carbon/react'
 import { useEffect, useState } from 'react'
 import { getJson } from '../../lib/http'
-import { useServiceStatus } from '../../lib/useServiceStatus'
+import { useServiceStatusContext } from '../../lib/ServiceStatusContext'
 import {
   SAMPLE_LANES,
   SAMPLE_REPO,
@@ -111,7 +111,7 @@ function LiveRuns() {
 }
 
 function HiveFleet() {
-  const status = useServiceStatus()
+  const status = useServiceStatusContext()
   const live =
     status.phase === 'ready' &&
     status.status.hiveApi.configured &&

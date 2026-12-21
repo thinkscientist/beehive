@@ -1,7 +1,16 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ServiceStatusProvider } from '../../lib/ServiceStatusProvider'
 import CugaStudio from './CugaStudio'
+
+function renderStudio() {
+  return render(
+    <ServiceStatusProvider>
+      <CugaStudio />
+    </ServiceStatusProvider>,
+  )
+}
 
 function mockFetch(routes: Record<string, () => Response>) {
   vi.stubGlobal(
@@ -25,7 +34,7 @@ afterEach(() => vi.unstubAllGlobals())
 describe('CugaStudio without a backend', () => {
   it('falls back to a guided demo and labels results as simulated', async () => {
     mockFetch({})
-    render(<CugaStudio />)
+    renderStudio()
     expect(await screen.findByText(/CUGA is not connected/)).toBeInTheDocument()
     expect(screen.getByText('Guided demo: simulated')).toBeInTheDocument()
     expect(screen.getByRole('tab', { name: 'Live CUGA' })).toBeDisabled()
@@ -33,7 +42,7 @@ describe('CugaStudio without a backend', () => {
 
   it('edits the preview, then supports before/after, undo and reset', async () => {
     mockFetch({})
-    render(<CugaStudio />)
+    renderStudio()
     await screen.findByText(/CUGA is not connected/)
     const preview = () =>
       screen.getByRole('article', { name: 'Demo page preview' })
@@ -63,7 +72,7 @@ describe('CugaStudio without a backend', () => {
 
   it('accepts typed requests', async () => {
     mockFetch({})
-    render(<CugaStudio />)
+    renderStudio()
     await screen.findByText(/CUGA is not connected/)
     await userEvent.type(
       screen.getByLabelText('Ask or request an edit'),
@@ -87,7 +96,7 @@ describe('CugaStudio with a live CUGA', () => {
         events: [{ name: 'Answer' }],
       }),
     })
-    render(<CugaStudio />)
+    renderStudio()
     const live = await screen.findByRole('tab', { name: 'Live CUGA' })
     await waitFor(() => expect(live).toBeEnabled())
     await userEvent.click(live)
@@ -110,7 +119,7 @@ describe('CugaStudio with a live CUGA', () => {
       '/api/status': json(status),
       '/api/cuga/chat': json({ error: 'cuga_unreachable' }, 502),
     })
-    render(<CugaStudio />)
+    renderStudio()
     const live = await screen.findByRole('tab', { name: 'Live CUGA' })
     await waitFor(() => expect(live).toBeEnabled())
     await userEvent.click(live)

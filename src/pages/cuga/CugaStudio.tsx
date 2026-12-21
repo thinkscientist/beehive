@@ -11,7 +11,7 @@ import {
 import { Reset, Undo } from '@carbon/icons-react'
 import { useId, useState, type FormEvent } from 'react'
 import { postJson } from '../../lib/http'
-import { useServiceStatus } from '../../lib/useServiceStatus'
+import { useServiceStatusContext } from '../../lib/ServiceStatusContext'
 import {
   BASELINE_PAGE,
   PRIMARY_BUTTON_LABEL,
@@ -85,7 +85,7 @@ function DemoPage({
 }
 
 function CugaStudio() {
-  const status = useServiceStatus()
+  const status = useServiceStatusContext()
   const liveAvailable =
     status.phase === 'ready' &&
     status.status.cugaApi.configured &&
