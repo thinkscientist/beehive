@@ -24,9 +24,35 @@ Thank you for your interest in contributing to Beehive! This guide outlines how 
    ```
 
 3. Start the local development server:
+
    ```sh
    npm run dev
    ```
+
+4. **Optional — live CUGA and Hive data**: The CUGA Studio (`/cuga`) and Hive Fleet
+   (`/hive`) tabs work in a guided demo without any backend. To connect them to real
+   services, copy the variable names from `.env.example`, export them, and start the
+   `/api` server beside the dev server:
+   ```sh
+   npm run server  # http://127.0.0.1:8787 — keep this running in a second terminal
+   ```
+   See `.env.example` for the full list of variables and what each one controls.
+   Service credentials belong in that server process, never in the React bundle.
+
+## Project structure
+
+The main directories you will work in:
+
+| Path              | Purpose                                                                 |
+| ----------------- | ----------------------------------------------------------------------- |
+| `src/pages/`      | One component per route (Home, About, Contact, NotFound, CUGA, Hive)    |
+| `src/components/` | Shared layout components (`Layout`, `ErrorBoundary`)                    |
+| `src/lib/`        | Client helpers for the `/api` server (`http.ts`, `useServiceStatus.ts`) |
+| `src/data/`       | Shared static data (agent roster used by Home and About)                |
+| `server/`         | Small Node server; the only place service credentials may live          |
+| `docs/`           | Architecture notes                                                      |
+
+For the full project structure see [`README.md`](README.md).
 
 ## Development Scripts
 
