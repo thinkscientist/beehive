@@ -100,6 +100,8 @@ Because routing executes in the browser (`BrowserRouter`), production hosting en
 
 Every route is rate limited per client (`RATE_LIMIT_PER_MINUTE`, default 20) and, when `BFF_ACCESS_TOKEN` is set, requires a matching `X-Access-Token` header.
 
+The server binds to `HOST` (default `127.0.0.1`, loopback only) on `PORT` (default `8787`). Behind a reverse proxy every request arrives from the proxy address, so the rate limit is shared by all clients unless `TRUST_PROXY=1` is set. Set it only when a trusted proxy sets `X-Forwarded-For`; otherwise a client can forge that header to evade the limit. See `.env.example` for the exact semantics.
+
 | Route                 | Purpose                                                                 |
 | --------------------- | ----------------------------------------------------------------------- |
 | `GET /api/status`     | Reports `{ cugaApi, hiveApi }`, each with `configured` and `reachable`. |
