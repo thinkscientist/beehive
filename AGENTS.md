@@ -46,9 +46,9 @@ A change is ready only when `npm run lint`, `npm run format:check`,
   cleanups. Every changed line should trace back to the issue.
 - **Follow existing patterns** in the file and directory you are editing before
   introducing a new one.
-- **Tests ship with behaviour changes.** Add or update a Vitest test (React
-  Testing Library, files named `*.test.tsx` next to the code) that fails
-  without the change.
+- **Tests ship with behaviour changes.** Add or update a Vitest test next to the
+  code that fails without the change: `*.test.tsx` (React Testing Library) for
+  components, `*.test.ts` for plain modules, `*.test.mjs` for `server/`.
 - **Prefer Carbon components** over hand-rolled UI. Use Carbon tokens and
   typography instead of ad-hoc colours and sizes.
 - **Keep public names working.** Add new routes, ids and config keys; do not
