@@ -59,7 +59,7 @@ npm run build
 - **Surgical changes**: Make PR-sized changes focused on one concern. Avoid bundling drive-by refactorings or stylistic adjustments.
 - **Minimal complete solutions**: Every modified line should trace directly to the issue or feature requirement.
 - **IBM Carbon components**: Prefer Carbon Design System (`@carbon/react`) components and tokens over ad-hoc CSS or custom primitives.
-- **Test coverage**: Every behavioral change or new feature must ship with corresponding Vitest tests (`*.test.tsx`). The project maintains an 80% coverage threshold.
+- **Test coverage**: Every behavioral change or new feature must ship with corresponding Vitest tests (`*.test.tsx` for React components, `*.test.ts` for pure TypeScript, `*.test.mjs` for the server). The project maintains an 80% coverage threshold.
 - **TypeScript strict mode**: Ensure strict typing without suppressing type errors or using unnecessary `any` casts.
 
 ## Commit Guidelines and DCO
