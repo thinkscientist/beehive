@@ -14,6 +14,13 @@ npm ci
 npm run dev
 ```
 
+## Documentation
+
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): local setup, commit sign-off (DCO) and PR conventions.
+- [`AGENTS.md`](AGENTS.md): working agreements and checks for automated agents and reviewers.
+- [`docs/architecture.md`](docs/architecture.md): component tree, routing and the `/api` contract.
+- [`ROADMAP.md`](ROADMAP.md): what is landed, what is next and what is out of scope.
+
 ## Project structure
 
 | Path                | Purpose                                                                 |
